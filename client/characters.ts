@@ -1,7 +1,11 @@
+import { BOX_STYLES } from "#ascii/client/box_styles";
 import { UNICODE } from "#ascii/client/constants";
 import { Direction } from "#ascii/client/direction";
 
-export const BOX_DRAWING_VALUES = new Set([
+// Light box-drawing glyphs plus arrows: the characters the snap/connect logic
+// understands. Styled boxes (heavy, double, rounded, dashed) are kept intact
+// and never normalised back to light glyphs.
+const PLAIN_BOX_DRAWING = new Set([
   "┌",
   "┐",
   "┘",
@@ -91,6 +95,50 @@ const BOX_DRAWING_INFO: { [key: string]: IBoxDrawingCharacterInfo } = {
     connectables: new Set([Direction.UP]),
   },
 };
+
+// Register every styled box glyph so selection, box detection and move treat
+// them as box-drawing borders rather than text.
+function registerGlyph(glyph: string, connections: Direction[]) {
+  if (!BOX_DRAWING_INFO[glyph]) {
+    BOX_DRAWING_INFO[glyph] = {
+      connections: new Set(connections),
+      connectables: new Set(Direction.ALL),
+    };
+  }
+}
+
+for (const { id, chars } of BOX_STYLES) {
+  if (id === "ascii") continue;
+  registerGlyph(chars.tl, [Direction.DOWN, Direction.RIGHT]);
+  registerGlyph(chars.tr, [Direction.DOWN, Direction.LEFT]);
+  registerGlyph(chars.br, [Direction.UP, Direction.LEFT]);
+  registerGlyph(chars.bl, [Direction.UP, Direction.RIGHT]);
+  registerGlyph(chars.h, [Direction.LEFT, Direction.RIGHT]);
+  registerGlyph(chars.v, [Direction.UP, Direction.DOWN]);
+}
+
+// Heavy and double junctions (typed via freeform / paste).
+for (const [glyph, dirs] of [
+  ["┳", [Direction.DOWN, Direction.LEFT, Direction.RIGHT]],
+  ["┻", [Direction.UP, Direction.LEFT, Direction.RIGHT]],
+  ["┫", [Direction.UP, Direction.DOWN, Direction.LEFT]],
+  ["┣", [Direction.UP, Direction.DOWN, Direction.RIGHT]],
+  ["╋", Direction.ALL],
+  ["╦", [Direction.DOWN, Direction.LEFT, Direction.RIGHT]],
+  ["╩", [Direction.UP, Direction.LEFT, Direction.RIGHT]],
+  ["╣", [Direction.UP, Direction.DOWN, Direction.LEFT]],
+  ["╠", [Direction.UP, Direction.DOWN, Direction.RIGHT]],
+  ["╬", Direction.ALL],
+] as Array<[string, Direction[]]>) {
+  registerGlyph(glyph, dirs);
+}
+
+export const BOX_DRAWING_VALUES = new Set(Object.keys(BOX_DRAWING_INFO));
+
+/** Light glyphs + arrows that the snap/connect logic may rewrite. */
+export function isPlainBoxDrawing(value: string): boolean {
+  return PLAIN_BOX_DRAWING.has(value);
+}
 
 export function connectsDown(value: string): boolean {
   return BOX_DRAWING_INFO[value]?.connections.has(Direction.DOWN);

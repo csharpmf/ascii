@@ -1,3 +1,4 @@
+import { BOX_GLYPH_ASCII } from "#ascii/client/box_styles";
 import { ASCII, UNICODE } from "#ascii/client/constants";
 import styles from "#ascii/client/toolbar.module.css";
 import { DrawingId, store, useAppStore } from "#ascii/client/store";
@@ -196,12 +197,12 @@ function applyConfig(text: string, exportConfig: IExportConfig) {
     text = lines.join("\n");
   }
   if (exportConfig.characters === "basic") {
-    const unicodeToAscii = new Map(
-      Object.entries(UNICODE).map(([key, value]) => [
-        value,
-        (ASCII as any)[key],
-      ])
-    );
+    const unicodeToAscii = new Map<string, string>([
+      ...Object.entries(UNICODE).map(
+        ([key, value]) => [value, (ASCII as any)[key]] as [string, string]
+      ),
+      ...Object.entries(BOX_GLYPH_ASCII),
+    ]);
     text = [...text]
       .map((value) => unicodeToAscii.get(value) || value)
       .join("");

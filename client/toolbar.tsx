@@ -1,3 +1,4 @@
+import { BOX_STYLES } from "#ascii/client/box_styles";
 import { ASCII, UNICODE } from "#ascii/client/constants";
 import { ExportPanel } from "#ascii/client/export";
 import { DrawingId, store, ToolMode, useAppStore } from "#ascii/client/store";
@@ -98,7 +99,11 @@ export function Toolbar() {
   const showFreeformPicker =
     !isShared && selectedToolMode === ToolMode.FREEFORM && panel === null;
 
-  const showSecondRow = panel !== null || showFreeformPicker;
+  // The box tool shows its border-style picker in the second row.
+  const showBoxPicker =
+    !isShared && selectedToolMode === ToolMode.BOX && panel === null;
+
+  const showSecondRow = panel !== null || showFreeformPicker || showBoxPicker;
 
   return (
     <div className={styles.topBarWrapper}>
@@ -219,6 +224,7 @@ export function Toolbar() {
           {panel === "export" && <ExportPanel drawingId={route} />}
           {panel === "view" && <ViewPanel />}
           {showFreeformPicker && <DrawPanel />}
+          {showBoxPicker && <BoxPanel />}
         </div>
       )}
     </div>
@@ -326,6 +332,42 @@ function ViewPanel() {
       >
         {darkMode ? "go light" : "go dark"}
       </ActionBtn>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Box panel — border style picker
+// ---------------------------------------------------------------------------
+
+function BoxPanel() {
+  const boxStyle = useAppStore((s) => s.boxStyle);
+
+  return (
+    <div className={styles.boxPanel}>
+      <span className={styles.drawHint}>box style</span>
+      <div className={styles.boxStylePicker}>
+        {BOX_STYLES.map((style) => {
+          const c = style.chars;
+          const preview = `${c.tl}${c.h}${c.tr}\n${c.v} ${c.v}\n${c.bl}${c.h}${c.br}`;
+          const active = boxStyle === style.id;
+          return (
+            <button
+              key={style.id}
+              className={[
+                styles.boxStyleBtn,
+                active ? styles.boxStyleBtnActive : "",
+              ].filter(Boolean).join(" ")}
+              title={style.label}
+              aria-pressed={active}
+              onClick={() => store.setBoxStyle(style.id)}
+            >
+              <pre className={styles.boxStylePreview}>{preview}</pre>
+              <span className={styles.boxStyleLabel}>{style.label}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

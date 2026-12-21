@@ -5,7 +5,7 @@ import {
   connects,
   disconnect,
   isArrow,
-  isBoxDrawing,
+  isPlainBoxDrawing,
 } from "#ascii/client/characters";
 import { Direction } from "#ascii/client/direction";
 import { Layer, LayerView } from "#ascii/client/layer";
@@ -22,7 +22,7 @@ export function snap(
   const modifiedScratch = new LayerView([scratch, layer]);
   for (const position of scratch.keys()) {
     const value = scratch.get(position);
-    if (!isBoxDrawing(value)) {
+    if (!isPlainBoxDrawing(value)) {
       continue;
     }
     for (const direction of Direction.ALL) {
@@ -33,7 +33,7 @@ export function snap(
       }
       const adjacentValue = committed.get(adjacentPosition);
       // Only snap to box drawing characters.
-      if (!isBoxDrawing(adjacentValue)) {
+      if (!isPlainBoxDrawing(adjacentValue)) {
         continue;
       }
       // Connect to adjacent box drawing characters.
@@ -78,7 +78,7 @@ export function snap(
         continue;
       }
       const adjacentValue = committed.get(adjacentPosition);
-      if (!isBoxDrawing(adjacentValue)) {
+      if (!isPlainBoxDrawing(adjacentValue)) {
         continue;
       }
       // Accumulate, so a cell next to several deleted cells loses each
@@ -135,13 +135,13 @@ export function snap(
     for (const key of candidates) {
       const position = Vector.fromString(key);
       const value = stateAt(position);
-      // Only normalise plain line/junction glyphs, never arrows or text.
-      if (!isBoxDrawing(value) || isArrow(value)) {
+      // Only normalise plain line/junction glyphs, never arrows, styled boxes or text.
+      if (!isPlainBoxDrawing(value) || isArrow(value)) {
         continue;
       }
       const dirs = Direction.ALL.filter((direction) => {
         const neighbour = stateAt(position.add(direction));
-        return isBoxDrawing(neighbour) && connects(neighbour, direction.opposite());
+        return isPlainBoxDrawing(neighbour) && connects(neighbour, direction.opposite());
       });
       const glyph = connectionGlyph(dirs);
       if (glyph && glyph !== value) {

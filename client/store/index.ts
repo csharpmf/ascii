@@ -123,6 +123,7 @@ export interface AppState {
   // Tool state
   selectedToolMode: ToolMode;
   freeformCharacter: string;
+  boxStyle: string;
   altPressed: boolean;
   currentCursor: string;
   modifierKeys: IModifierKeys;
@@ -147,6 +148,7 @@ function initialState(): AppState {
     route: DrawingId.local(null),
     selectedToolMode: ToolMode.BOX,
     freeformCharacter: "x",
+    boxStyle: readPersistent("boxStyle", "light"),
     altPressed: false,
     currentCursor: "default",
     modifierKeys: {},
@@ -254,6 +256,14 @@ export const store = {
   },
   setFreeformCharacter(value: string) {
     useAppStore.setState({ freeformCharacter: value });
+  },
+
+  // Box style (persistent)
+  get boxStyle() {
+    return useAppStore.getState().boxStyle ?? "light";
+  },
+  setBoxStyle(value: string) {
+    setPersistent("boxStyle", value);
   },
 
   // Selected tool mode
