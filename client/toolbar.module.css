@@ -294,20 +294,6 @@
 
 /* --- Box style panel (in second row) --- */
 
-.boxPanel {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-lg);
-  width: 100%;
-  min-width: 0;
-  max-width: 100%;
-}
-
-.boxPanel > .drawHint {
-  padding-top: 6px;
-  flex-shrink: 0;
-}
-
 .boxStylePicker {
   display: flex;
   flex-wrap: wrap;

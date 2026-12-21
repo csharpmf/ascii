@@ -1,4 +1,4 @@
-import { BOX_STYLES } from "#ascii/client/box_styles";
+import { BOX_STYLES, getBoxStyle } from "#ascii/client/box_styles";
 import { ASCII, UNICODE } from "#ascii/client/constants";
 import { ExportPanel } from "#ascii/client/export";
 import { DrawingId, store, ToolMode, useAppStore } from "#ascii/client/store";
@@ -341,33 +341,53 @@ function ViewPanel() {
 // ---------------------------------------------------------------------------
 
 function BoxPanel() {
+  const [expanded, setExpanded] = useState(false);
   const boxStyle = useAppStore((s) => s.boxStyle);
+  const active = getBoxStyle(boxStyle);
 
   return (
-    <div className={styles.boxPanel}>
-      <span className={styles.drawHint}>box style</span>
-      <div className={styles.boxStylePicker}>
-        {BOX_STYLES.map((style) => {
-          const c = style.chars;
-          const preview = `${c.tl}${c.h}${c.tr}\n${c.v} ${c.v}\n${c.bl}${c.h}${c.br}`;
-          const active = boxStyle === style.id;
-          return (
-            <button
-              key={style.id}
-              className={[
-                styles.boxStyleBtn,
-                active ? styles.boxStyleBtnActive : "",
-              ].filter(Boolean).join(" ")}
-              title={style.label}
-              aria-pressed={active}
-              onClick={() => store.setBoxStyle(style.id)}
-            >
-              <pre className={styles.boxStylePreview}>{preview}</pre>
-              <span className={styles.boxStyleLabel}>{style.label}</span>
-            </button>
-          );
-        })}
+    <div className={styles.drawPanel}>
+      <div>
+        <span className={styles.drawHint}>
+          box style:{" "}
+          <strong style={{ color: "var(--color-cyan)" }}>
+            {active.chars.tl}
+            {active.chars.h}
+            {active.chars.tr} {active.label}
+          </strong>
+        </span>{" "}
+        <button
+          className={styles.drawExpandBtn}
+          onClick={() => setExpanded(!expanded)}
+          aria-expanded={expanded}
+        >
+          [{expanded ? "hide" : "show"} styles]
+        </button>
       </div>
+      {expanded && (
+        <div className={styles.boxStylePicker}>
+          {BOX_STYLES.map((style) => {
+            const c = style.chars;
+            const preview = `${c.tl}${c.h}${c.tr}\n${c.v} ${c.v}\n${c.bl}${c.h}${c.br}`;
+            const isActive = boxStyle === style.id;
+            return (
+              <button
+                key={style.id}
+                className={[
+                  styles.boxStyleBtn,
+                  isActive ? styles.boxStyleBtnActive : "",
+                ].filter(Boolean).join(" ")}
+                title={style.label}
+                aria-pressed={isActive}
+                onClick={() => store.setBoxStyle(style.id)}
+              >
+                <pre className={styles.boxStylePreview}>{preview}</pre>
+                <span className={styles.boxStyleLabel}>{style.label}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -387,13 +407,27 @@ const BLOCK_ELEMENTS = [
   "\u2593", // ▓ DARK SHADE
 ];
 
+function charRange(start: number, end: number) {
+  const chars: string[] = [];
+  for (let code = start; code <= end; code++) {
+    chars.push(String.fromCharCode(code));
+  }
+  return chars;
+}
+
 const shortcutKeys = [
-  ...Object.values(UNICODE),
-  ...new Set(Object.values(ASCII)),
-  ...BLOCK_ELEMENTS,
-  ...Array.from(Array(127 - 33).keys())
-    .map((i) => i + 33)
-    .map((i) => String.fromCharCode(i)),
+  ...new Set([
+    ...Object.values(UNICODE),
+    ...Object.values(ASCII),
+    // Full box drawing block (light, heavy, double, mixed, dashed, rounded).
+    ...charRange(0x2500, 0x257f),
+    // Full block elements block (shades, quadrants, eighths).
+    ...charRange(0x2580, 0x259f),
+    ...BLOCK_ELEMENTS,
+    ...Array.from(Array(127 - 33).keys())
+      .map((i) => i + 33)
+      .map((i) => String.fromCharCode(i)),
+  ]),
 ];
 
 function DrawPanel() {
