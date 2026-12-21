@@ -47,12 +47,6 @@ testing/               # Browser shims for tests
 scripts/build.mjs      # esbuild build + dev server
 ```
 
-## Deployment
-
-Pushes to `main` build the site and deploy it to GitHub Pages via `.github/workflows/deploy.yml`. The custom domain is pinned in `CNAME` (`ascii.kodexglobal.cc`).
-
-To serve it yourself, run `npm run build` and host the contents of `dist/` on any static host.
-
 ## License
 
 MIT — see [LICENSE](./LICENSE).
