@@ -1,5 +1,6 @@
 # ascii
 
+**[editor.kodexglobal.cc](https://editor.kodexglobal.cc)**.
 **[ascii.kodexglobal.cc](https://ascii.kodexglobal.cc)**.
 
 ## Features
