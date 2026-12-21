@@ -191,9 +191,8 @@ describe("CanvasStore offset serialization", () => {
   it("should use default center offset when nothing is stored", () => {
     const canvas = new CanvasStore(DrawingId.local("fresh"), notify);
     const offset = canvas.offset;
-    // Default is grid center, converted from stored format to current pixels.
-    assert.equal(offset.x, (constants.MAX_GRID_WIDTH * constants.CHAR_PIXELS_H) / 2);
-    assert.equal(offset.y, (constants.MAX_GRID_HEIGHT * constants.CHAR_PIXELS_V) / 2);
+    assert.equal(offset.x, 0);
+    assert.equal(offset.y, 0);
   });
 
   it("should convert stored offset (H=9, V=16) to current pixel sizes on read", () => {

@@ -86,10 +86,8 @@ export class CanvasStore {
     );
     this._zoom = readPersistent(this.zoomKey, 1);
 
-    const defaultOffset: IVector = {
-      x: (constants.MAX_GRID_WIDTH * STORED_CHAR_PIXELS_H) / 2,
-      y: (constants.MAX_GRID_HEIGHT * STORED_CHAR_PIXELS_V) / 2,
-    };
+    // No fixed bounds: coordinates are unbounded in every direction.
+    const defaultOffset: IVector = { x: 0, y: 0 };
     const storedOffset = readPersistent<IVector>(this.offsetKey, defaultOffset);
     // Convert from stored pixel format (H=9, V=16) to current pixel sizes.
     this._offset = {
@@ -115,11 +113,8 @@ export class CanvasStore {
   public recenter() {
     const cells = this._committed.keys();
     if (cells.length === 0) {
-      // Nothing drawn — reset to grid center.
-      this.setOffset(new Vector(
-        (constants.MAX_GRID_WIDTH * constants.CHAR_PIXELS_H) / 2,
-        (constants.MAX_GRID_HEIGHT * constants.CHAR_PIXELS_V) / 2,
-      ));
+      // Nothing drawn — reset to the origin.
+      this.setOffset(new Vector(0, 0));
       return;
     }
     let sumX = 0;

@@ -111,45 +111,30 @@ function render(canvas: HTMLCanvasElement) {
   const cssHeight = canvas.height / dpr;
   context.translate(cssWidth / 2 / zoom, cssHeight / 2 / zoom);
 
-  // Only render grid lines and cells that are visible.
-  const startOffset = screenToCell(new Vector(0, 0)).subtract(
-    new Vector(constants.RENDER_PADDING_CELLS, constants.RENDER_PADDING_CELLS)
-  );
-  const endOffset = screenToCell(new Vector(cssWidth, cssHeight)).add(
-    new Vector(constants.RENDER_PADDING_CELLS, constants.RENDER_PADDING_CELLS)
-  );
-
-  startOffset.x = Math.max(
-    0,
-    Math.min(startOffset.x, constants.MAX_GRID_WIDTH)
-  );
-  endOffset.x = Math.max(0, Math.min(endOffset.x, constants.MAX_GRID_WIDTH));
-  startOffset.y = Math.max(
-    0,
-    Math.min(startOffset.y, constants.MAX_GRID_HEIGHT)
-  );
-  endOffset.y = Math.max(0, Math.min(endOffset.y, constants.MAX_GRID_HEIGHT));
+  // Visible world-pixel bounds, unbounded in every direction.
+  const halfW = cssWidth / 2 / zoom;
+  const halfH = cssHeight / 2 / zoom;
+  const startCol =
+    Math.floor((offset.x - halfW) / constants.CHAR_PIXELS_H) - 1;
+  const endCol = Math.ceil((offset.x + halfW) / constants.CHAR_PIXELS_H) + 1;
+  const startRow =
+    Math.floor((offset.y - halfH) / constants.CHAR_PIXELS_V) - 1;
+  const endRow = Math.ceil((offset.y + halfH) / constants.CHAR_PIXELS_V) + 1;
 
   const colors = getColors();
 
-  // Render the grid.
+  // Render the grid across the whole visible viewport.
   if (showGrid) {
     context.lineWidth = 1;
     context.strokeStyle = colors.grid;
     context.beginPath();
-    for (let i = startOffset.x; i < endOffset.x; i++) {
-      context.moveTo(i * constants.CHAR_PIXELS_H - offset.x, 0 - offset.y);
-      context.lineTo(
-        i * constants.CHAR_PIXELS_H - offset.x,
-        2000 * constants.CHAR_PIXELS_V - offset.y
-      );
+    for (let i = startCol; i <= endCol; i++) {
+      context.moveTo(i * constants.CHAR_PIXELS_H - offset.x, -halfH);
+      context.lineTo(i * constants.CHAR_PIXELS_H - offset.x, halfH);
     }
-    for (let j = startOffset.y; j < endOffset.y; j++) {
-      context.moveTo(0 - offset.x, j * constants.CHAR_PIXELS_V - offset.y);
-      context.lineTo(
-        2000 * constants.CHAR_PIXELS_H - offset.x,
-        j * constants.CHAR_PIXELS_V - offset.y
-      );
+    for (let j = startRow; j <= endRow; j++) {
+      context.moveTo(-halfW, j * constants.CHAR_PIXELS_V - offset.y);
+      context.lineTo(halfW, j * constants.CHAR_PIXELS_V - offset.y);
     }
     context.stroke();
   }
@@ -295,25 +280,13 @@ export function frameToScreen(vector: Vector) {
  * Given a frame coordinate, return the indices for the nearest cell.
  */
 export function frameToCell(vector: Vector) {
-  // We limit the edges in a bit, as most drawing needs a full context to work.
+  // Unbounded grid: no edge limits in any direction.
   return new Vector(
-    Math.min(
-      Math.max(
-        1,
-        Math.round(
-          (vector.x - constants.CHAR_PIXELS_H / 2) / constants.CHAR_PIXELS_H
-        )
-      ),
-      constants.MAX_GRID_WIDTH - 2
+    Math.round(
+      (vector.x - constants.CHAR_PIXELS_H / 2) / constants.CHAR_PIXELS_H
     ),
-    Math.min(
-      Math.max(
-        1,
-        Math.round(
-          (vector.y + constants.CHAR_PIXELS_V / 2) / constants.CHAR_PIXELS_V
-        )
-      ),
-      constants.MAX_GRID_HEIGHT - 2
+    Math.round(
+      (vector.y + constants.CHAR_PIXELS_V / 2) / constants.CHAR_PIXELS_V
     )
   );
 }

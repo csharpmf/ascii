@@ -113,6 +113,18 @@ export function Toolbar() {
           rel="noopener"
           aria-label="ascii on GitHub"
         >
+          <svg
+            className={styles.brandMark}
+            viewBox="0 0 512 512"
+            aria-hidden="true"
+          >
+            <rect width="512" height="512" rx="112" fill="#FF4F00" />
+            <g fill="#FFFFFF">
+              <rect x="219" y="149" width="74" height="214" rx="37" />
+              <rect x="219" y="149" width="74" height="214" rx="37" transform="rotate(60 256 256)" />
+              <rect x="219" y="149" width="74" height="214" rx="37" transform="rotate(120 256 256)" />
+            </g>
+          </svg>
           ascii<span className={styles.brandCursor}>_</span>
         </a>
 

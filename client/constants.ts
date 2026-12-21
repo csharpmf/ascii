@@ -1,7 +1,4 @@
 
-export const MAX_GRID_WIDTH = 2000;
-export const MAX_GRID_HEIGHT = 600;
-
 export interface ICharacterSet {
   cornerTopLeft: string;
   cornerTopRight: string;
