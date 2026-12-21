@@ -1,8 +1,6 @@
 # ascii
 
-**ascii** is a browser-based editor for drawing technical diagrams as plain text. Sketch boxes, arrows, lines, freeform characters, and labels on an infinite canvas, then export them as text ready for source code, docs, READMEs, and terminal output.
-
-Live at **[ascii.kodexglobal.cc](https://ascii.kodexglobal.cc)**.
+**[ascii.kodexglobal.cc](https://ascii.kodexglobal.cc)**.
 
 ## Features
 
