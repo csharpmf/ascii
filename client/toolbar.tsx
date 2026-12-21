@@ -350,11 +350,7 @@ function BoxPanel() {
       <div>
         <span className={styles.drawHint}>
           box style:{" "}
-          <strong style={{ color: "var(--color-cyan)" }}>
-            {active.chars.tl}
-            {active.chars.h}
-            {active.chars.tr} {active.label}
-          </strong>
+          <strong style={{ color: "var(--color-cyan)" }}>{active.label}</strong>
         </span>{" "}
         <button
           className={styles.drawExpandBtn}
