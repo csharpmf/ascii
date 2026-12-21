@@ -1,0 +1,24 @@
+﻿{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "#ascii/*": ["*"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "preserveConstEnums": true,
+    "removeComments": true,
+    "target": "ESNext",
+    "sourceMap": true,
+    "skipLibCheck": true,
+    "jsx": "react",
+    "lib": ["es2022", "dom"],
+    "esModuleInterop": true,
+    "noEmit": true,
+    "strictPropertyInitialization": false
+  },
+  "include": ["client", "common", "testing"],
+  "exclude": ["node_modules", "dist", "**/*.spec.ts"]
+}

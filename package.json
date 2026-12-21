@@ -1,0 +1,35 @@
+{
+  "name": "ascii",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Draw technical diagrams as text in your browser.",
+  "type": "module",
+  "imports": {
+    "#ascii/*": "./*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "js-base64": "^3.7.7",
+    "pako": "^1.0.11",
+    "react": "^16.14.0",
+    "react-dom": "^16.14.0",
+    "react-router": "^5.3.4",
+    "react-router-dom": "^5.3.4",
+    "uuid": "^8.3.2",
+    "zustand": "^4.5.5"
+  },
+  "devDependencies": {
+    "@types/pako": "^1.0.7",
+    "@types/react": "^16.14.56",
+    "@types/react-dom": "^16.9.24",
+    "@types/react-router": "^5.1.20",
+    "@types/react-router-dom": "^5.3.3",
+    "@types/uuid": "^8.3.4",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  }
+}

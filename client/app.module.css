@@ -1,0 +1,11 @@
+.app {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+
+.app a,
+.app a:visited,
+.app a:hover,
+.app a:active {
+  color: inherit;
+}

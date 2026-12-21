@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="Description"
+      content="ascii — draw technical diagrams as plain text, right in your browser. Export to code, docs, or anywhere monospace lives."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#11151a" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="64x64" href="public/favicon.png" />
+    <link rel="apple-touch-icon" href="public/favicon-192.png" />
+    <link rel="stylesheet" href="bundle.css" />
+    <title>ascii</title>
+    <style>
+      @font-face {
+        font-family: "Source Code Pro";
+        font-style: normal;
+        font-weight: 400;
+        font-display: swap;
+        src: url("public/fonts/SourceCodePro-Regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Source Code Pro";
+        font-style: normal;
+        font-weight: 500;
+        font-display: swap;
+        src: url("public/fonts/SourceCodePro-Medium.woff2") format("woff2");
+      }
+
+      * {
+        font-family: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+      }
+
+      body {
+        background: var(--color-bg, #f7f5ef);
+        color: var(--color-text, #1c221f);
+      }
+
+      #root {
+        height: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="bundle.js"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   ascii — theme tokens
+   Light: warm paper + pine green
+   Dark:  deep ink + mint
+   ========================================================================== */
+
+:root {
+  /* Colors — light */
+  --color-bg: #f7f5ef;
+  --color-bg-raised: #efebe1;
+  --color-bg-hover: #e7e2d5;
+  --color-bg-active: #167a5b;
+  --color-bg-active-text: #ffffff;
+  --color-border: #cdc6b6;
+  --color-border-light: #e0dacb;
+  --color-text: #1c221f;
+  --color-text-muted: #5e6861;
+  --color-accent: #167a5b;
+  --color-brand: #167a5b;
+  --color-success: #2f7d4f;
+  --color-warning: #a86400;
+  --color-danger: #c2453d;
+  --color-purple: #7a4f9e;
+  --color-orange: #c25e2e;
+  --color-cyan: #1f7a8c;
+  --color-overlay: rgba(28, 34, 31, 0.35);
+
+  /* Canvas */
+  --color-canvas-bg: #faf8f2;
+  --color-canvas-grid: #e9e4d8;
+  --color-canvas-text: #1c221f;
+  --color-canvas-highlight: #ece6d8;
+  --color-canvas-selection: #b9d8cb;
+
+  /* Spacing */
+  --space-xs: 2px;
+  --space-sm: 4px;
+  --space-md: 8px;
+  --space-lg: 12px;
+  --space-xl: 20px;
+
+  /* Shape */
+  --radius-sm: 5px;
+  --radius-md: 10px;
+  --shadow-bar: 0 8px 28px rgba(28, 34, 31, 0.12), 0 1px 2px rgba(28, 34, 31, 0.08);
+
+  /* Typography */
+  --font-mono: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-size: 15px;
+
+  /* Borders */
+  --border: 1px solid var(--color-border);
+  --border-light: 1px solid var(--color-border-light);
+}
+
+:root.dark {
+  /* Colors — dark */
+  --color-bg: #11151a;
+  --color-bg-raised: #171d24;
+  --color-bg-hover: #202832;
+  --color-bg-active: #4fd1a5;
+  --color-bg-active-text: #0d1116;
+  --color-border: #2b3541;
+  --color-border-light: #1d242d;
+  --color-text: #e6ebe8;
+  --color-text-muted: #8a97a3;
+  --color-accent: #4fd1a5;
+  --color-brand: #4fd1a5;
+  --color-success: #6fd08c;
+  --color-warning: #f0c36a;
+  --color-danger: #ff7b72;
+  --color-purple: #c39bea;
+  --color-orange: #f29a6b;
+  --color-cyan: #63c7d6;
+  --color-overlay: rgba(0, 0, 0, 0.55);
+
+  /* Canvas */
+  --color-canvas-bg: #0d1116;
+  --color-canvas-grid: #19212a;
+  --color-canvas-text: #e6ebe8;
+  --color-canvas-highlight: #172029;
+  --color-canvas-selection: #1f3d36;
+
+  --shadow-bar: 0 10px 32px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
