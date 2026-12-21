@@ -107,7 +107,12 @@ export class CanvasStore {
   }
 
   public resetZoom() {
-    this.setZoom(1);
+    // Reset the whole view: 100% zoom and back to the origin.
+    this._zoom = 1;
+    writePersistent(this.zoomKey, this._zoom);
+    this._offset = { x: 0, y: 0 };
+    writePersistent(this.offsetKey, { x: 0, y: 0 });
+    this.notify();
   }
 
   public recenter() {
